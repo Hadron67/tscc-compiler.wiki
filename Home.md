@@ -14,7 +14,6 @@ Throughout this wiki the following notations are used to specify various syntax:
 
 ## Guide
 - [[Getting started]]
-- [[Module specification]]
 - [[The output parser]]
 
 ## Grammar file specification
