@@ -1,0 +1,88 @@
+\xa -> c0, \xd -> c0, ' ' -> c0, ',' -> c1, '0' -> c2, '1' -> c2, '2' -> c2, '3' -> c2, '4' -> c2, '5' -> c2, '6' -> c2, 
+'7' -> c2, '8' -> c2, '9' -> c2, '[' -> c3, ']' -> c4, 
+
+state 0:
+    c0: state 1
+    c1: state 2
+    c2: state 3
+    c3: state 4
+    c4: state 5
+state 1:
+    end = 0
+    c0: state 1
+state 2:
+    end = 4
+state 3:
+    end = 1
+    c2: state 3
+state 4:
+    end = 2
+state 5:
+    end = 3
+
+
+state 0
+    [ 0: (accept) => . start <EOF> ]*
+    [ 1: start => . "[" array "]" ]
+    no default action
+    "[" : shift, and go to state 2
+    start : go to state 1
+
+
+state 1
+    [ 0: (accept) => start . <EOF> ]*
+    no default action
+    <EOF> : shift, and go to state 3
+
+
+state 2
+    [ 1: start => "[" . array "]" ]*
+    [ 2: array => . nonEmptyArray ]
+    [ 3: array => . ]
+    [ 4: nonEmptyArray => . nonEmptyArray "," <NUM> ]
+    [ 5: nonEmptyArray => . <NUM> ]
+    default action: reduce with rule 3
+    <NUM> : shift, and go to state 6
+    array : go to state 4
+    nonEmptyArray : go to state 5
+
+
+state 3
+    [ 0: (accept) => start <EOF> . ]*
+    default action: reduce with rule 0
+
+
+state 4
+    [ 1: start => "[" array . "]" ]*
+    no default action
+    "]" : shift, and go to state 7
+
+
+state 5
+    [ 2: array => nonEmptyArray . ]*
+    [ 4: nonEmptyArray => nonEmptyArray . "," <NUM> ]*
+    default action: reduce with rule 2
+    "," : shift, and go to state 8
+
+
+state 6
+    [ 5: nonEmptyArray => <NUM> . ]*
+    default action: reduce with rule 5
+
+
+state 7
+    [ 1: start => "[" array "]" . ]*
+    default action: reduce with rule 1
+
+
+state 8
+    [ 4: nonEmptyArray => nonEmptyArray "," . <NUM> ]*
+    no default action
+    <NUM> : shift, and go to state 9
+
+
+state 9
+    [ 4: nonEmptyArray => nonEmptyArray "," <NUM> . ]*
+    default action: reduce with rule 4
+
+
