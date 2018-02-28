@@ -84,6 +84,14 @@ more languages will be added in future releases.
 ```
 Define a token directly, without any lexical rule, just let the parser know that such a token exists. Usually this directive is used to define token to be emitted in the sematic action blocks. See [[Actions]] for more information.
 
+## %token_hook
+```
+%token_hook ([argument]){[body]}
+```
+Defines a function that will be called when every token is emitted. If this function returns `true` the just emitted token will be ignored by the parser.
+
+`[argument]` is the emitted token.
+
 ## %left, %right, %nonassoc
 ```
 %left [token] (, [token])*

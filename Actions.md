@@ -19,15 +19,17 @@ where ```[action]``` could be one of the following:
 |```{[action code]}```|A code block. |
 
 ## Action code
-Action code blocks are bounded by ```{}```. These two brackets must match each other in the block, **including those in strings**. If you do need unmatched ones, you may use ```\``` to escape them.
+Action code blocks are bounded by `{}`. These two brackets must match each other in the block, **including those in strings**. If you do need unmatched ones, you may use `\` to escape them.
 
 There are some built-in variables and functions you can use in the action code:
 
 | Variable| Description|
 |:--------|:-----------|
 |```$$```|In lexical rule, this is the sematic value of the token, in grammar rule, is the sematic value of the left hand side non terminal of this rule. In both case you can assign values to it.|
-|```$token```|Currently matched token object. Use of this variable only make sense in lexical action.|
-|```$matched```|Currently matched string. Use of this variable only make sense in lexical action. In rules that emit a token, this variable will be an empty string, You should use ```$token.val``` instead.|
-|```$emit<[token]>```|Emit a token manually. If emit from a lexical rule that also emits a token, this emitted token would follow that one. Value and line information about this token will be empty. This function allows the sematic analyser to affect the parser, and can be used to handle some context sensitive grammars such as heredoc in shell and php, or expressions like ```x * y``` in C++, which can either be treated as x times y or a pointer y of type x, depends on whether x is a type name.|
+|`$token`|Currently matched token object. Use of this variable only make sense in lexical action.|
+|`$matched`|Currently matched string. Use of this variable only make sense in lexical action. In rules that emit a token, this variable will be an empty string, You should use `$token.val` instead.|
+|`$emit<[token]>`|Emit a token manually. If emit from a lexical rule that also emits a token, this emitted token would follow that one. Value and line information about this token will be empty. This function allows the sematic analyser to affect the parser, and can be used to handle some context sensitive grammars such as heredoc in shell and php, or expressions like `x * y` in C++, which can either be treated as x times y or a pointer y of type x, depends on whether x is a type name.|
 
-All of these variables or functions start with ```$```. So if you want any of these variable or function as literal in your code, like ```$token```, you may use ```\$token```,i.e., just escape the begining dollar sign.
+All of these variables or functions start with `$`. So if you want any of these variable or function as literal in your code, like `$token`, you may use `\$token`,i.e., just escape the begining dollar sign.
+
+Action code blocks can be disabled via `disableBlocks()` of the parser. If an action code block needs to be always enabled, use `%always` directive before it.
